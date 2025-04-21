@@ -121,8 +121,8 @@ requests. What does the server do when it receives a token? Let's find out in
 The final step is to **authorize** access to different endpoints depending on the
 user represented by the provided token. This is accomplished by the `requireUser` middleware.
 
-30. What does `requireUser()` send if a user is _not_ attached to the request?
-31. What does `requireUser()` send if a user _is_ attached to the request?
+30. What does `requireUser()` do if a user is _not_ attached to the request?
+31. What does `requireUser()` do if a user _is_ attached to the request?
 
 `requireUser` can be used in a few different ways. Let's take a look at some examples!
 
