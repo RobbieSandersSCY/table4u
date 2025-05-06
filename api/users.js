@@ -12,7 +12,7 @@ router
     const { email, password } = req.body;
     const user = await createUser(email, password);
 
-    const token = await createToken({ id: user.id });
+    const token = createToken({ id: user.id });
     res.status(201).send(token);
   });
 
@@ -23,6 +23,6 @@ router
     const user = await getUserByEmailAndPassword(email, password);
     if (!user) return res.status(401).send("Invalid email or password.");
 
-    const token = await createToken({ id: user.id });
+    const token = createToken({ id: user.id });
     res.send(token);
   });
