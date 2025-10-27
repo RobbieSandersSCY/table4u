@@ -10,7 +10,7 @@ import requireUser from "#middleware/requireUser";
 
 router.use(requireUser);
 
-router.route("/").get(async (req, res) => {
+router.get("/", async (req, res) => {
   const reservations = await getReservationsByUserId(req.user.id);
   res.send(reservations);
 });
@@ -22,7 +22,7 @@ router.param("id", async (req, res, next, id) => {
   next();
 });
 
-router.route("/:id").get((req, res) => {
+router.get("/:id", (req, res) => {
   if (req.user.id !== req.reservation.user_id) {
     return res
       .status(403)

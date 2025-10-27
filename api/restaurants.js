@@ -7,7 +7,7 @@ import { getRestaurantById, getRestaurants } from "#db/queries/restaurants";
 import requireBody from "#middleware/requireBody";
 import requireUser from "#middleware/requireUser";
 
-router.route("/").get(async (req, res) => {
+router.get("/", async (req, res) => {
   const restaurants = await getRestaurants();
   res.send(restaurants);
 });
@@ -19,7 +19,7 @@ router.param("id", async (req, res, next, id) => {
   next();
 });
 
-router.route("/:id").get(async (req, res) => {
+router.get("/:id", async (req, res) => {
   const restaurant = req.restaurant;
 
   if (req.user) {
@@ -33,9 +33,11 @@ router.route("/:id").get(async (req, res) => {
   res.send(restaurant);
 });
 
-router
-  .route("/:id/reservations")
-  .post(requireUser, requireBody(["partySize", "date"]), async (req, res) => {
+router.post(
+  "/:id/reservations",
+  requireUser,
+  requireBody(["partySize", "date"]),
+  async (req, res) => {
     const { partySize, date } = req.body;
     const reservation = await createReservation(
       req.restaurant.id,
@@ -44,4 +46,5 @@ router
       date,
     );
     res.status(201).send(reservation);
-  });
+  },
+);
